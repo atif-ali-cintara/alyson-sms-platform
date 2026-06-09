@@ -22,10 +22,10 @@ function SignupPage() {
     void navigate({ to: "/" });
   }
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      signUp(email, password, name);
+      await signUp(email, password, name);
       toast.success("Account created — welcome to Alyson!");
       void navigate({ to: "/" });
     } catch (err) {

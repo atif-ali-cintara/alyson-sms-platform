@@ -1,4 +1,5 @@
 import type { Database } from "better-sqlite3";
+import { getUnifiedCompliance } from "./compliance-gate.js";
 
 export function mapCampaignRow(row: Record<string, unknown>, sends: Record<string, unknown>[]) {
   const stopRate =
@@ -302,51 +303,7 @@ export function getOverview(db: Database, range?: { from?: string; to?: string }
 }
 
 export function getCompliance(db: Database, campaignId = "c_1") {
-  const check = db
-    .prepare("SELECT * FROM compliance_check_results WHERE campaign_id = ? ORDER BY checked_at DESC LIMIT 1")
-    .get(campaignId) as Record<string, unknown> | undefined;
-
-  const criteria = [
-    { label: "Company readiness", score: 92, status: "Approved", source: "Alyson Compliance API" },
-    { label: "Landing page QA", score: 88, status: "Approved", source: "Alyson Compliance API" },
-    { label: "Consent QA", score: 76, status: "Needs Review", source: "Alyson Compliance API" },
-    { label: "Vendor / KYC readiness", score: 95, status: "Approved", source: "Alyson Compliance API" },
-    { label: "Message copy risk", score: 64, status: "Warning", source: "Internal" },
-    { label: "Carrier filtering risk", score: 71, status: "Warning", source: "Internal" },
-    { label: "TCPA / consent risk", score: 84, status: "Safe", source: "Internal" },
-  ];
-
-  const riskBreakdown = check
-    ? [
-        { label: "STOP rate risk", value: capitalize(String(check.stop_rate_risk)), tone: toneFor(String(check.stop_rate_risk)) },
-        { label: "Spam complaint risk", value: capitalize(String(check.spam_complaint_risk)), tone: toneFor(String(check.spam_complaint_risk)) },
-        { label: "Carrier filtering risk", value: capitalize(String(check.carrier_filtering_risk)), tone: toneFor(String(check.carrier_filtering_risk)) },
-        { label: "TCPA / consent risk", value: capitalize(String(check.tcpa_consent_risk)), tone: toneFor(String(check.tcpa_consent_risk)) },
-        { label: "Message copy risk", value: capitalize(String(check.copy_risk)), tone: toneFor(String(check.copy_risk)) },
-      ]
-    : [];
-
-  let requiredFixes: string[] = [];
-  try {
-    requiredFixes = JSON.parse(String(check?.required_fixes ?? "[]"));
-  } catch {
-    requiredFixes = [];
-  }
-
-  const canSendRaw = String(check?.can_send ?? "yes");
-  const canSend =
-    canSendRaw === "no" ? "No" : canSendRaw === "needs_review" ? "Needs Review" : "Yes";
-
-  return { criteria, riskBreakdown, requiredFixes, canSend, campaignId, checkId: check?.check_id };
-}
-
-function capitalize(s: string) {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
-function toneFor(risk: string) {
-  if (risk === "high") return "destructive";
-  if (risk === "medium") return "warning";
-  return "success";
+  return getUnifiedCompliance(db, campaignId);
 }
 
 export function getSettings(db: Database) {

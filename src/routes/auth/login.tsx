@@ -21,10 +21,10 @@ function LoginPage() {
     void navigate({ to: "/" });
   }
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      signIn(email, password);
+      await signIn(email, password);
       toast.success("Welcome back!");
       void navigate({ to: "/" });
     } catch (err) {

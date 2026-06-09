@@ -86,8 +86,7 @@ export function PlatformTopbar() {
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={() => {
-                signOut();
-                void navigate({ to: "/auth/login" });
+                void signOut().then(() => navigate({ to: "/auth/login" }));
               }}
             >
               <LogOut className="mr-2 h-4 w-4" />
