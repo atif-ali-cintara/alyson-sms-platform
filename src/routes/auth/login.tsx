@@ -14,7 +14,7 @@ export const Route = createFileRoute("/auth/login")({
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { signIn, user } = useAuth();
+  const { signIn, user, isSupabase } = useAuth();
   const navigate = useNavigate();
 
   if (user) {
@@ -39,6 +39,7 @@ function LoginPage() {
           <img src="/alyson-logo.svg" alt="Alyson" className="mx-auto h-14 w-14 rounded-xl" />
           <h1 className="mt-4 text-2xl font-bold">Sign in to Alyson</h1>
           <p className="mt-1 text-sm text-muted-foreground">Access all SMS products from one place</p>
+          {isSupabase && <p className="mt-1 text-xs text-muted-foreground">Secured by Supabase Auth</p>}
         </div>
         <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-border bg-card p-6 shadow-sm">
           <div className="space-y-2">
