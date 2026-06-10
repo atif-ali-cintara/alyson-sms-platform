@@ -13,13 +13,11 @@ import { Route as PlatformRouteRouteImport } from './routes/_platform/route'
 import { Route as PlatformIndexRouteImport } from './routes/_platform/index'
 import { Route as AuthSignupRouteImport } from './routes/auth/signup'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
-import { Route as AppsDomainsRouteRouteImport } from './routes/apps/domains/route'
 import { Route as AppsCreativeRouteRouteImport } from './routes/apps/creative/route'
 import { Route as AppsComplianceRouteRouteImport } from './routes/apps/compliance/route'
 import { Route as AppsCapacityRouteRouteImport } from './routes/apps/capacity/route'
 import { Route as AppsAutopilotRouteRouteImport } from './routes/apps/autopilot/route'
 import { Route as AppsAnalystRouteRouteImport } from './routes/apps/analyst/route'
-import { Route as AppsDomainsIndexRouteImport } from './routes/apps/domains/index'
 import { Route as AppsCreativeIndexRouteImport } from './routes/apps/creative/index'
 import { Route as AppsComplianceIndexRouteImport } from './routes/apps/compliance/index'
 import { Route as AppsCapacityIndexRouteImport } from './routes/apps/capacity/index'
@@ -96,11 +94,6 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppsDomainsRouteRoute = AppsDomainsRouteRouteImport.update({
-  id: '/apps/domains',
-  path: '/apps/domains',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AppsCreativeRouteRoute = AppsCreativeRouteRouteImport.update({
   id: '/apps/creative',
   path: '/apps/creative',
@@ -125,11 +118,6 @@ const AppsAnalystRouteRoute = AppsAnalystRouteRouteImport.update({
   id: '/apps/analyst',
   path: '/apps/analyst',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AppsDomainsIndexRoute = AppsDomainsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AppsDomainsRouteRoute,
 } as any)
 const AppsCreativeIndexRoute = AppsCreativeIndexRouteImport.update({
   id: '/',
@@ -430,7 +418,6 @@ export interface FileRoutesByFullPath {
   '/apps/capacity': typeof AppsCapacityRouteRouteWithChildren
   '/apps/compliance': typeof AppsComplianceRouteRouteWithChildren
   '/apps/creative': typeof AppsCreativeRouteRouteWithChildren
-  '/apps/domains': typeof AppsDomainsRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
   '/apps/analyst/account': typeof AppsAnalystAccountRoute
@@ -482,7 +469,6 @@ export interface FileRoutesByFullPath {
   '/apps/capacity/': typeof AppsCapacityIndexRoute
   '/apps/compliance/': typeof AppsComplianceIndexRoute
   '/apps/creative/': typeof AppsCreativeIndexRoute
-  '/apps/domains/': typeof AppsDomainsIndexRoute
   '/apps/analyst/campaigns/$id': typeof AppsAnalystCampaignsIdRoute
   '/apps/autopilot/campaigns/$id': typeof AppsAutopilotCampaignsIdRoute
   '/apps/autopilot/campaigns/new': typeof AppsAutopilotCampaignsNewRoute
@@ -544,7 +530,6 @@ export interface FileRoutesByTo {
   '/apps/capacity': typeof AppsCapacityIndexRoute
   '/apps/compliance': typeof AppsComplianceIndexRoute
   '/apps/creative': typeof AppsCreativeIndexRoute
-  '/apps/domains': typeof AppsDomainsIndexRoute
   '/apps/analyst/campaigns/$id': typeof AppsAnalystCampaignsIdRoute
   '/apps/autopilot/campaigns/$id': typeof AppsAutopilotCampaignsIdRoute
   '/apps/autopilot/campaigns/new': typeof AppsAutopilotCampaignsNewRoute
@@ -561,7 +546,6 @@ export interface FileRoutesById {
   '/apps/capacity': typeof AppsCapacityRouteRouteWithChildren
   '/apps/compliance': typeof AppsComplianceRouteRouteWithChildren
   '/apps/creative': typeof AppsCreativeRouteRouteWithChildren
-  '/apps/domains': typeof AppsDomainsRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
   '/_platform/': typeof PlatformIndexRoute
@@ -614,7 +598,6 @@ export interface FileRoutesById {
   '/apps/capacity/': typeof AppsCapacityIndexRoute
   '/apps/compliance/': typeof AppsComplianceIndexRoute
   '/apps/creative/': typeof AppsCreativeIndexRoute
-  '/apps/domains/': typeof AppsDomainsIndexRoute
   '/apps/analyst/campaigns/$id': typeof AppsAnalystCampaignsIdRoute
   '/apps/autopilot/campaigns/$id': typeof AppsAutopilotCampaignsIdRoute
   '/apps/autopilot/campaigns/new': typeof AppsAutopilotCampaignsNewRoute
@@ -632,7 +615,6 @@ export interface FileRouteTypes {
     | '/apps/capacity'
     | '/apps/compliance'
     | '/apps/creative'
-    | '/apps/domains'
     | '/auth/login'
     | '/auth/signup'
     | '/apps/analyst/account'
@@ -684,7 +666,6 @@ export interface FileRouteTypes {
     | '/apps/capacity/'
     | '/apps/compliance/'
     | '/apps/creative/'
-    | '/apps/domains/'
     | '/apps/analyst/campaigns/$id'
     | '/apps/autopilot/campaigns/$id'
     | '/apps/autopilot/campaigns/new'
@@ -746,7 +727,6 @@ export interface FileRouteTypes {
     | '/apps/capacity'
     | '/apps/compliance'
     | '/apps/creative'
-    | '/apps/domains'
     | '/apps/analyst/campaigns/$id'
     | '/apps/autopilot/campaigns/$id'
     | '/apps/autopilot/campaigns/new'
@@ -762,7 +742,6 @@ export interface FileRouteTypes {
     | '/apps/capacity'
     | '/apps/compliance'
     | '/apps/creative'
-    | '/apps/domains'
     | '/auth/login'
     | '/auth/signup'
     | '/_platform/'
@@ -815,7 +794,6 @@ export interface FileRouteTypes {
     | '/apps/capacity/'
     | '/apps/compliance/'
     | '/apps/creative/'
-    | '/apps/domains/'
     | '/apps/analyst/campaigns/$id'
     | '/apps/autopilot/campaigns/$id'
     | '/apps/autopilot/campaigns/new'
@@ -832,7 +810,6 @@ export interface RootRouteChildren {
   AppsCapacityRouteRoute: typeof AppsCapacityRouteRouteWithChildren
   AppsComplianceRouteRoute: typeof AppsComplianceRouteRouteWithChildren
   AppsCreativeRouteRoute: typeof AppsCreativeRouteRouteWithChildren
-  AppsDomainsRouteRoute: typeof AppsDomainsRouteRouteWithChildren
   AuthLoginRoute: typeof AuthLoginRoute
   AuthSignupRoute: typeof AuthSignupRoute
 }
@@ -865,13 +842,6 @@ declare module '@tanstack/react-router' {
       path: '/auth/login'
       fullPath: '/auth/login'
       preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/apps/domains': {
-      id: '/apps/domains'
-      path: '/apps/domains'
-      fullPath: '/apps/domains'
-      preLoaderRoute: typeof AppsDomainsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apps/creative': {
@@ -908,13 +878,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/apps/analyst'
       preLoaderRoute: typeof AppsAnalystRouteRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/apps/domains/': {
-      id: '/apps/domains/'
-      path: '/'
-      fullPath: '/apps/domains/'
-      preLoaderRoute: typeof AppsDomainsIndexRouteImport
-      parentRoute: typeof AppsDomainsRouteRoute
     }
     '/apps/creative/': {
       id: '/apps/creative/'
@@ -1504,17 +1467,6 @@ const AppsCreativeRouteRouteChildren: AppsCreativeRouteRouteChildren = {
 const AppsCreativeRouteRouteWithChildren =
   AppsCreativeRouteRoute._addFileChildren(AppsCreativeRouteRouteChildren)
 
-interface AppsDomainsRouteRouteChildren {
-  AppsDomainsIndexRoute: typeof AppsDomainsIndexRoute
-}
-
-const AppsDomainsRouteRouteChildren: AppsDomainsRouteRouteChildren = {
-  AppsDomainsIndexRoute: AppsDomainsIndexRoute,
-}
-
-const AppsDomainsRouteRouteWithChildren =
-  AppsDomainsRouteRoute._addFileChildren(AppsDomainsRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   PlatformRouteRoute: PlatformRouteRouteWithChildren,
   AppsAnalystRouteRoute: AppsAnalystRouteRouteWithChildren,
@@ -1522,7 +1474,6 @@ const rootRouteChildren: RootRouteChildren = {
   AppsCapacityRouteRoute: AppsCapacityRouteRouteWithChildren,
   AppsComplianceRouteRoute: AppsComplianceRouteRouteWithChildren,
   AppsCreativeRouteRoute: AppsCreativeRouteRouteWithChildren,
-  AppsDomainsRouteRoute: AppsDomainsRouteRouteWithChildren,
   AuthLoginRoute: AuthLoginRoute,
   AuthSignupRoute: AuthSignupRoute,
 }

@@ -25,9 +25,11 @@ export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
   },
 );
 
+import { getSupabasePublishableKey, getSupabaseUrl } from "@/lib/supabase-env";
+
 export const requireSupabaseAuth = createMiddleware({ type: "function" }).server(async ({ next }) => {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  const url = getSupabaseUrl();
+  const key = getSupabasePublishableKey();
   if (!url || !key) {
     return next();
   }

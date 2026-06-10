@@ -3,7 +3,8 @@ import { z } from "zod";
 
 import { runAudiencePipeline, cleanUsPhone, adjustAddressLength } from "@/products/autopilot/lib/audience-pipeline";
 import { parseCsv } from "@/products/autopilot/lib/audience-csv";
-import { supabase } from "@/products/autopilot/lib/supabase-server";
+import { supabase, isSupabaseConfigured } from "@/products/autopilot/lib/supabase-server";
+import { formatAutopilotDbError } from "@/products/autopilot/lib/supabase-setup-hint";
 
 const pipelineInputSchema = z.object({
   csvText: z.string().max(12 * 1024 * 1024),
@@ -529,6 +530,11 @@ export const saveAudienceFn = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }): Promise<{ uploadId: string; saved: number }> => {
+    if (!isSupabaseConfigured()) {
+      throw new Error(
+        "Supabase is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env, then restart the dev server.",
+      );
+    }
     const { data: upload, error: uploadError } = await supabase
       .from("audience_uploads")
       .insert({
@@ -582,6 +588,8 @@ export const saveAudienceFn = createServerFn({ method: "POST" })
 /** Fetch all audience contacts from Supabase for the Audience Library page. */
 export const getAudienceFn = createServerFn({ method: "GET" }).handler(
   async (): Promise<AudienceContactRow[]> => {
+    if (!isSupabaseConfigured()) return [];
+
     const { data, error } = await supabase
       .from("audience_contacts")
       .select(
@@ -593,7 +601,7 @@ export const getAudienceFn = createServerFn({ method: "GET" }).handler(
       .order("created_at", { ascending: false })
       .limit(5000);
 
-    if (error) throw new Error(`Failed to fetch audience: ${error.message}`);
+    if (error) throw new Error(formatAutopilotDbError(error.message, "audience_contacts"));
 
     return (data ?? []).map((r) => ({
       id: r.id,
@@ -624,6 +632,9 @@ export const getAudienceFn = createServerFn({ method: "GET" }).handler(
 export const deleteCampaignFn = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }): Promise<{ ok: boolean }> => {
+    if (!isSupabaseConfigured()) {
+      throw new Error("Supabase is not configured.");
+    }
     const { error } = await supabase.from("audience_uploads").delete().eq("id", data.id);
     if (error) throw new Error(`Failed to delete campaign: ${error.message}`);
     return { ok: true };
@@ -633,6 +644,9 @@ export const deleteCampaignFn = createServerFn({ method: "POST" })
 export const deleteContactFn = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }): Promise<{ ok: boolean }> => {
+    if (!isSupabaseConfigured()) {
+      throw new Error("Supabase is not configured.");
+    }
     const { error } = await supabase.from("audience_contacts").delete().eq("id", data.id);
     if (error) throw new Error(`Failed to delete contact: ${error.message}`);
     return { ok: true };
@@ -654,12 +668,14 @@ export type CampaignUploadRow = {
 /** Fetch all saved audience uploads to show as campaigns on the Campaigns page. */
 export const getCampaignsFn = createServerFn({ method: "GET" }).handler(
   async (): Promise<CampaignUploadRow[]> => {
+    if (!isSupabaseConfigured()) return [];
+
     const { data, error } = await supabase
       .from("audience_uploads")
       .select("id, name, drop_id, source, campaign, medium, total, clean, suppressed, created_at")
       .order("created_at", { ascending: false });
 
-    if (error) throw new Error(`Failed to fetch campaigns: ${error.message}`);
+    if (error) throw new Error(formatAutopilotDbError(error.message, "audience_uploads"));
 
     return (data ?? []).map((r) => ({
       id: r.id,

@@ -26,7 +26,7 @@ export function CreativeShell({ children }: { children: React.ReactNode }) {
         <aside className="w-56 shrink-0 border-r border-sidebar-border bg-sidebar">
           <div className="px-4 py-3 border-b border-sidebar-border">
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Product</div>
-            <div className="text-sm font-semibold">Creative Compliance</div>
+            <div className="text-sm font-semibold">Creative</div>
           </div>
           <nav className="p-2 space-y-0.5">
             {nav.map((item) => {

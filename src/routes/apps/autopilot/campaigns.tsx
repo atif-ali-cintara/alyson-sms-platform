@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { fmtNum } from "@/products/autopilot/lib/format";
 import { parseCsv } from "@/products/autopilot/lib/audience-csv";
+import { SUPABASE_SQL_EDITOR } from "@/products/autopilot/lib/supabase-setup-hint";
 import {
   runBlacklistCheckFn,
   processCleanRowsFn,
@@ -301,7 +302,7 @@ function CampaignsPage() {
         subtitle={
           listLoading ? "Loading campaigns…"
           : listError ? "Could not load campaigns — check Supabase credentials."
-          : campaignList.length === 0 ? "No campaigns yet. Click New campaign to upload your first audience."
+          : campaignList.length === 0 ? "No campaigns saved yet. Connect Supabase to persist uploads, or click New campaign to run the wizard locally."
           : `${campaignList.length} campaign${campaignList.length > 1 ? "s" : ""}. ${fmtNum(campaignList.reduce((s, c) => s + c.clean, 0))} sendable contacts total.`
         }
         action={
@@ -332,8 +333,16 @@ function CampaignsPage() {
 
         {/* Error */}
         {!listLoading && listError && (
-          <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-5 text-sm text-destructive">
-            <strong>Error:</strong> {listError}
+          <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-5 text-sm text-destructive space-y-2">
+            <p><strong>Error:</strong> {listError}</p>
+            {listError.includes("missing") && (
+              <p className="text-xs text-muted-foreground">
+                <a href={SUPABASE_SQL_EDITOR} target="_blank" rel="noreferrer" className="text-primary underline">
+                  Open Supabase SQL Editor
+                </a>
+                {" "}→ paste contents of <code className="font-mono bg-muted px-1 rounded">supabase/setup-new-project.sql</code> → Run.
+              </p>
+            )}
           </div>
         )}
 

@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   BarChart3,
   Bot,
-  Globe,
   Gauge,
   Palette,
   Rocket,
@@ -49,7 +48,7 @@ export const ALYSON_PRODUCTS: AlysonProduct[] = [
   },
   {
     id: "creative",
-    name: "Creative Compliance",
+    name: "Creative",
     tagline: "Message-level QA",
     description: "TCPA/CTIA creative scoring, risky phrase detection, AI rewrite, and multi-channel compliance.",
     href: "/apps/creative",
@@ -64,15 +63,6 @@ export const ALYSON_PRODUCTS: AlysonProduct[] = [
     href: "/apps/capacity",
     icon: Gauge,
     color: "bg-orange-500/15 text-orange-700",
-  },
-  {
-    id: "domains",
-    name: "Domain Hunter",
-    tagline: "Domain research",
-    description: "AI-powered domain discovery, semantic branch mapping, and multi-TLD availability checks.",
-    href: "/apps/domains",
-    icon: Globe,
-    color: "bg-cyan-500/15 text-cyan-700",
   },
 ];
 

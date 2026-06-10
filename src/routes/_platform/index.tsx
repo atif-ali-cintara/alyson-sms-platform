@@ -21,7 +21,7 @@ function ProductHub() {
         <h1 className="mt-4 text-3xl font-bold tracking-tight">Welcome to Alyson</h1>
         <p className="mt-2 text-muted-foreground">{PLATFORM_TAGLINE}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          One login. Six products. Shared compliance intelligence across your SMS stack.
+          One login. Five products. Shared compliance intelligence across your SMS stack.
         </p>
       </div>
 
@@ -48,7 +48,7 @@ function ProductHub() {
       <div className="mt-12 rounded-xl border border-dashed border-border bg-muted/30 p-6">
         <h3 className="font-semibold">Shared compliance layer</h3>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          Compliance Agent powers entity readiness (companies, vendors, landing pages). Creative Compliance
+          Compliance Agent powers entity readiness (companies, vendors, landing pages). Creative
           runs TCPA/CTIA message rules. SMS Analyst gates campaigns before send using both. Capacity Planner
           triages inbound replies. All products share the same Alyson identity and design system.
         </p>

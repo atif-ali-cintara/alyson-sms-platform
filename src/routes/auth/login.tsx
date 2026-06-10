@@ -14,7 +14,7 @@ export const Route = createFileRoute("/auth/login")({
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { signIn, user, isSupabase } = useAuth();
+  const { signIn, user, isSupabase, bypassAuth } = useAuth();
   const navigate = useNavigate();
 
   if (user) {
@@ -51,6 +51,18 @@ function LoginPage() {
             <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
           <Button type="submit" className="w-full">Sign in</Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={() => {
+              bypassAuth();
+              toast.success("Entered as demo user");
+              void navigate({ to: "/" });
+            }}
+          >
+            Continue without signing in
+          </Button>
           <p className="text-center text-sm text-muted-foreground">
             No account?{" "}
             <Link to="/auth/signup" className="font-medium text-primary hover:underline">Create one</Link>

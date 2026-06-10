@@ -4,6 +4,7 @@ import { PageHeader } from "@/products/autopilot/components/page-header";
 import { NotConnectedButton } from "@/products/autopilot/components/not-connected";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SUPABASE_SQL_EDITOR } from "@/products/autopilot/lib/supabase-setup-hint";
 import { getAudienceFn, deleteContactFn, type AudienceContactRow } from "@/products/autopilot/pipeline-server";
 import { ChevronDown, Download, Users, Trash2, Loader2 } from "lucide-react";
 
@@ -71,7 +72,7 @@ function AudiencePage() {
     : fetchError
       ? "Could not load audience — check Supabase credentials."
       : rows.length === 0
-        ? "No audience saved yet. Run the campaign wizard and save contacts to see them here."
+        ? "No audience saved yet. Connect Supabase to persist contacts, or run the campaign wizard and save when ready."
         : `${rows.length.toLocaleString()} contacts across all uploads.`;
 
   return (
@@ -100,13 +101,16 @@ function AudiencePage() {
 
         {/* Error state */}
         {!loading && fetchError && (
-          <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-sm text-destructive">
-            <strong>Error:</strong> {fetchError}
-            <p className="mt-1 text-xs text-muted-foreground">
-              Make sure <code className="font-mono bg-muted px-1 rounded">SUPABASE_URL</code> and{" "}
-              <code className="font-mono bg-muted px-1 rounded">SUPABASE_SERVICE_ROLE_KEY</code> are set in{" "}
-              <code className="font-mono bg-muted px-1 rounded">.env.local</code> and the dev server was restarted.
-            </p>
+          <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-sm text-destructive space-y-2">
+            <p><strong>Error:</strong> {fetchError}</p>
+            {fetchError.includes("missing") && (
+              <p className="text-xs text-muted-foreground">
+                <a href={SUPABASE_SQL_EDITOR} target="_blank" rel="noreferrer" className="text-primary underline">
+                  Open Supabase SQL Editor
+                </a>
+                {" "}→ paste contents of <code className="font-mono bg-muted px-1 rounded">supabase/setup-new-project.sql</code> → Run.
+              </p>
+            )}
           </div>
         )}
 

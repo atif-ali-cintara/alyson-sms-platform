@@ -1,7 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
-import { clearSession, getSession, signIn as demoSignIn, signUp as demoSignUp, type PlatformUser } from "./session";
+import { isAuthBypassed } from "./bypass";
+import { clearSession, getSession, setSession, signIn as demoSignIn, signUp as demoSignUp, type PlatformUser } from "./session";
+
+const DEMO_USER: PlatformUser = {
+  id: "usr_demo",
+  email: "demo@alyson.ai",
+  name: "Demo User",
+};
 
 export interface AuthUser {
   id: string;
@@ -17,6 +24,8 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<AuthUser>;
   signUp: (email: string, password: string, name: string) => Promise<AuthUser>;
   signOut: () => Promise<void>;
+  bypassAuth: () => AuthUser;
+  authBypassed: boolean;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -43,6 +52,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let mounted = true;
 
     async function init() {
+      if (isAuthBypassed()) {
+        setSession(DEMO_USER);
+        if (mounted) {
+          setUser(fromDemoUser(DEMO_USER));
+          setLoading(false);
+        }
+        return;
+      }
       if (isSupabase) {
         const { data } = await supabase.auth.getSession();
         if (mounted && data.session?.user) {
@@ -102,10 +119,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return u;
     },
     signOut: async () => {
+      if (isAuthBypassed()) return;
       if (isSupabase) await supabase.auth.signOut();
       else clearSession();
       setUser(null);
     },
+    bypassAuth: () => {
+      const u = fromDemoUser(demoSignIn(DEMO_USER.email, "bypass"));
+      setUser(u);
+      return u;
+    },
+    authBypassed: isAuthBypassed(),
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

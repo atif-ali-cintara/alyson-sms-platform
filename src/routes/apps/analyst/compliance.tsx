@@ -67,7 +67,7 @@ function CompliancePage() {
     <>
       <PageHeader
         title="Compliance Checks"
-        subtitle="Pre-send gate merges Compliance Agent entity readiness with Creative Compliance TCPA/CTIA message rules."
+        subtitle="Pre-send gate merges Compliance Agent entity readiness with Creative TCPA/CTIA message rules."
         actions={<CtaButton variant="primary" onClick={() => void runCheck()}>Run unified check</CtaButton>}
       />
       <div className="px-6 pb-10 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-3">
@@ -104,7 +104,7 @@ function CompliancePage() {
                   Fix entity issues in{" "}
                   <Link to="/apps/compliance" className="underline font-medium">Compliance Agent</Link>
                   {" "}or message violations in{" "}
-                  <Link to="/apps/creative/compliance" className="underline font-medium">Creative Compliance</Link>
+                  <Link to="/apps/creative/compliance" className="underline font-medium">Creative</Link>
                   {" "}before sending.
                 </p>
               </div>
@@ -119,7 +119,7 @@ function CompliancePage() {
           )}
 
           <Card className="overflow-hidden">
-            <CardHeader title="Unified compliance criteria" subtitle="Entity readiness from Compliance Agent + message rules from Creative Compliance." />
+            <CardHeader title="Unified compliance criteria" subtitle="Entity readiness from Compliance Agent + message rules from Creative." />
             <table className="w-full">
               <thead className="bg-muted/50 border-b border-border">
                 <tr className="h-10 text-xs uppercase tracking-wider text-muted-foreground">
@@ -166,7 +166,7 @@ function CompliancePage() {
 
           {creativeReport && creativeReport.findings.length > 0 && (
             <Card className="overflow-hidden">
-              <CardHeader title="TCPA / CTIA findings" subtitle="From shared Creative Compliance rule engine." />
+              <CardHeader title="TCPA / CTIA findings" subtitle="From shared Creative rule engine." />
               <ul className="divide-y divide-border">
                 {creativeReport.findings.map((f) => (
                   <li key={f.title} className="px-4 py-3 text-sm">

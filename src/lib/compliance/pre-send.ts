@@ -1,6 +1,6 @@
 /**
  * Unified pre-send compliance gate — merges Compliance Agent entity readiness
- * with Creative Compliance TCPA/CTIA message rules.
+ * with Creative TCPA/CTIA message rules.
  */
 import {
   companies,
@@ -24,7 +24,7 @@ export interface ComplianceCriterion {
   label: string;
   score: number;
   status: Status | "Safe" | "Warning";
-  source: "Compliance Agent" | "Creative Compliance" | "Internal";
+  source: "Compliance Agent" | "Creative" | "Internal";
   href?: string;
   detail?: string;
 }
@@ -131,7 +131,7 @@ function buildMessageCriteria(report: ComplianceReport): ComplianceCriterion[] {
       label: "TCPA / CTIA message rules",
       score: report.score,
       status,
-      source: "Creative Compliance",
+      source: "Creative",
       href: "/apps/creative/compliance",
       detail: `${report.passed}/${report.total} rules passed · Grade ${report.grade}`,
     },
@@ -139,7 +139,7 @@ function buildMessageCriteria(report: ComplianceReport): ComplianceCriterion[] {
       label: "Carrier risky-word scan",
       score: report.carrierRisk === "Low" ? 95 : report.carrierRisk === "Medium" ? 72 : report.carrierRisk === "High" ? 48 : 20,
       status: report.carrierRisk === "Low" ? "Safe" : report.carrierRisk === "Medium" ? "Warning" : "Critical",
-      source: "Creative Compliance",
+      source: "Creative",
       href: "/apps/creative/risk",
       detail: `${report.riskyWords.length} risky phrase hit(s) · ${report.carrierRisk} carrier risk`,
     },

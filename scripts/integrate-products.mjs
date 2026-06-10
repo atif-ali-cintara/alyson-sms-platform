@@ -77,16 +77,6 @@ const PRODUCTS = [
     ],
     routeDir: "src/routes/apps/capacity",
   },
-  {
-    id: "domains",
-    source: "domain-management-ai",
-    routePrefix: "/apps/domains",
-    importPrefix: "@/products/domains",
-    copyDirs: [
-      { from: "src/lib", to: "src/products/domains/lib" },
-    ],
-    routeDir: "src/routes/apps/domains",
-  },
 ];
 
 function ensureDir(dir) {
